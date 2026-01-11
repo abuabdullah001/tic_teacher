@@ -4,7 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Backend\Farhad\StatusController;
 use App\Http\Controllers\Backend\Farhad\ProductController;
 use App\Http\Controllers\Backend\Farhad\CategoryController;
+use App\Http\Controllers\Backend\Farhad\ContentController;
 use App\Http\Controllers\Backend\Farhad\DashboardController;
+use App\Http\Controllers\Backend\Farhad\NewsController;
 use App\Http\Controllers\Backend\Setting\MailSettingController;
 use App\Http\Controllers\Backend\Setting\SocialSettingController;
 use App\Http\Controllers\Backend\Setting\StripeSettingController;
@@ -56,4 +58,26 @@ Route::middleware(['auth:web'])->prefix('admin')->name('admin.')->group(function
 
     //Status
     Route::post('/update-status', [StatusController::class, 'update'])->name('status.update');
+
+
+    //content
+    Route::get('content/index', [ContentController::class, 'index'])->name('content.index');
+    Route::post('content/store', [ContentController::class, 'store'])->name('content.store');
+    Route::get('content/create', [ContentController::class, 'create'])->name('content.create');
+    Route::get('content/edit/{id}', [ContentController::class, 'edit'])->name('content.edit');
+    Route::post('content/update/{id}', [ContentController::class, 'update'])->name('content.update');
+    Route::post('content/delete/{id}', [ContentController::class, 'destroy'])->name('content.destroy');
+
+
+
+    // news
+    Route::get('news/index', [NewsController::class, 'index'])->name('news.index');
+    Route::post('news/store', [NewsController::class, 'store'])->name('news.store');
+    Route::get('news/create', [NewsController::class, 'create'])->name('news.create');
+    Route::get('news/edit/{id}', [NewsController::class, 'edit'])->name('news.edit');
+    Route::post('news/update/{id}', [NewsController::class, 'update'])->name('news.update');
+    Route::post('news/delete/{id}', [NewsController::class, 'destroy'])->name('news.destroy');
+    Route::post('news/status', [NewsController::class, 'updateStatus'])->name('news.status');
+
+
 });

@@ -92,7 +92,7 @@
                             <div class="col-xxl-12 col-md-12 mt-3">
                                 <div>
                                     <label for="multi_images" class="form-label">Product Multi Images</label>
-                                    <input type="file" name="multi_images[]" id="multi_images" class="form-control" multiple data-allowed-file-extensions="jpg jpeg png gif">
+                                    <input type="file" name="multi_images[]" id="multi_images" class="form-control dropify" multiple data-allowed-file-extensions="jpg jpeg png gif">
 
                                     {{-- Preview area --}}
                                     <div id="preview_multi_images" class="mt-3 d-flex flex-wrap gap-2"></div>
